@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Andrew｜Chińskie fiszki i szyk zdania</title>
+<style>
+  :root{
+    --cream:#fff4d6; --dough:#f4c66a; --brown:#7b4a19; --dark:#2d1b0b;
+    --green:#38b000; --red:#e63946; --card:#fffaf0; --blue:#305f72;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans TC",sans-serif;
+    color:var(--dark); overflow-x:hidden;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,.45) 0 6%, transparent 7%),
+      radial-gradient(ellipse at 20% 85%, #d89b43 0 6%, transparent 7%),
+      radial-gradient(ellipse at 70% 20%, #e7ad55 0 7%, transparent 8%),
+      linear-gradient(135deg,#ffe8a3,#f5bd62 45%,#c9792d);
+  }
+  body:before{
+    content:"🥟 🥟 🥟 🥟 🥟 🥟 🥟 🥟 🥟 🥟";
+    position:fixed; inset:0; font-size:70px; opacity:.12; line-height:1.8; transform:rotate(-12deg); pointer-events:none;
+    word-spacing:55px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:24px;position:relative;z-index:1}
+  .panel{background:rgba(255,250,240,.93); border:4px solid var(--brown); border-radius:28px; box-shadow:0 14px 0 rgba(74,38,6,.25); padding:24px;}
+  h1{margin:0 0 10px;font-size:clamp(30px,5vw,56px);text-align:center;color:#6f390a}
+  h2{font-size:clamp(24px,3vw,38px);margin:8px 0 16px;text-align:center}
+  .subtitle{text-align:center;font-size:20px;margin-bottom:20px}
+  button{border:0;border-radius:18px;padding:14px 22px;font-size:18px;font-weight:800;cursor:pointer;background:#7b4a19;color:white;box-shadow:0 5px 0 #4a280d;transition:.12s;touch-action:manipulation}
+  button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a280d}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .center{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .hidden{display:none!important}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;font-weight:800;font-size:18px}
+  .progress{height:18px;background:#ead3a4;border:2px solid #7b4a19;border-radius:99px;overflow:hidden;flex:1;min-width:180px}.bar{height:100%;width:0;background:linear-gradient(90deg,#6ab04c,#badc58)}
+  .hanzi{font-size:clamp(54px,10vw,108px);text-align:center;font-weight:900;line-height:1.05;margin:20px 0 8px}.pinyin{font-size:clamp(24px,4vw,38px);text-align:center;color:#8c541c;font-weight:800;margin-bottom:24px}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.opt{background:white;border:4px solid #d9b676;border-radius:20px;padding:18px;min-height:78px;font-size:20px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center}.opt.correct{border-color:var(--green);background:#dcffd7}.opt.wrong{border-color:var(--red);background:#ffe0e3}
+  .feedback{min-height:34px;text-align:center;font-size:22px;font-weight:900;margin:14px 0}.good{color:var(--green)}.bad{color:var(--red)}
+  .prompt{font-size:clamp(24px,4vw,42px);font-weight:900;text-align:center;color:#305f72;margin:8px 0 20px}.hint{text-align:center;font-size:16px;color:#6f390a;font-weight:700;margin-top:-8px;margin-bottom:16px}
+  .answer{min-height:95px;border:4px dashed #9a6a31;background:#fff7e6;border-radius:22px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.bank{min-height:145px;background:#f7e0ad;border:3px solid #9a6a31;border-radius:22px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.tile{user-select:none;touch-action:none;background:white;border:3px solid #7b4a19;border-radius:16px;padding:10px 14px;font-size:22px;font-weight:900;box-shadow:0 4px 0 #c09a5b;cursor:grab}.tile .py{display:block;font-size:13px;color:#8c541c;font-weight:700;margin-top:2px}.tile.dragging{opacity:.55}.answer.correct{border-color:var(--green);background:#e4ffdf}.answer.wrong{border-color:var(--red);background:#ffe1e5}.solution{margin-top:10px;text-align:center;font-size:20px;font-weight:900;color:#2f7d20}.small{font-size:15px;color:#6d4b23;text-align:center;margin-top:14px}.scorebig{font-size:86px;text-align:center;font-weight:1000;color:#6f390a}.badge{display:inline-block;background:#ffe29a;border:3px solid #7b4a19;border-radius:999px;padding:8px 14px;font-weight:900;margin:4px}
+  @media(max-width:650px){.options{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:16px}.tile{font-size:19px}.answer,.bank{justify-content:flex-start}.hanzi{font-size:72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="panel">
+    <h1>🥟 Misja pierogowa Andrew</h1>
+    <div class="subtitle">Etap 1: fiszki ze słownictwa｜Etap 2: układanie zdań jak w Duolingo</div>
+    <div class="center"><button onclick="startGame()">Start</button></div>
+    <p class="small">Interfejs po polsku. Karta pokazuje chiński znak i pinyin. Wybierz znaczenie, potem kliknij „Dalej”.</p>
+  </section>
+
+  <section id="stage1" class="panel hidden">
+    <div class="topbar"><span id="s1count"></span><div class="progress"><div id="bar1" class="bar"></div></div><span id="score1"></span></div>
+    <h2>Etap 1｜Fiszki</h2>
+    <div class="hanzi" id="wordHanzi"></div><div class="pinyin" id="wordPinyin"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback1"></div>
+    <div class="center"><button id="next1" class="hidden" onclick="nextWord()">Dalej</button></div>
+  </section>
+
+  <section id="stage2" class="panel hidden">
+    <div class="topbar"><span id="s2count"></span><div class="progress"><div id="bar2" class="bar"></div></div><span id="score2"></span></div>
+    <h2>Etap 2｜Ułóż zdanie</h2>
+    <div class="prompt" id="prompt"></div>
+    <div class="hint">Przeciągnij kafelki do pudełka odpowiedzi. Są też fałszywe kafelki.</div>
+    <div class="answer" id="answer" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    <div class="bank" id="bank" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    <div class="feedback" id="feedback2"></div><div class="solution" id="solution"></div>
+    <div class="center"><button id="check2" onclick="checkSentence()">Sprawdź</button><button id="next2" class="hidden" onclick="nextSentence()">Dalej</button></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <h1>Wynik końcowy</h1><div class="scorebig" id="finalScore"></div><h2 id="finalMsg"></h2>
+    <div class="center"><button onclick="location.reload()">Zagraj jeszcze raz</button></div>
+  </section>
+</div>
+<script>
+const vocab = [
+['其他','qítā','inne / pozostałe'],['假期','jiàqí','wakacje / urlop'],['建議','jiànyì','sugerować / rekomendacja'],['考慮','kǎolǜ','rozważać'],['票','piào','bilet'],['順便','shùnbiàn','przy okazji'],['注意','zhùyì','uważać / zwrócić uwagę'],['安全','ānquán','bezpieczny / bezpieczeństwo'],['錢包','qiánbāo','portfel'],['不見','bújiàn','zgubiony / zniknął'],['被','bèi','partykuła strony biernej'],['偷','tōu','kraść'],['值得','zhídé','warto'],['風景區','fēngjǐngqū','obszar krajobrazowy'],['水上活動','shuǐshàng huódòng','aktywności wodne'],['民宿','mínsù','pensjonat / B&B'],['觀光客','guānguāngkè','turysta'],['沙灘','shātān','plaża'],['溫泉','wēnquán','gorące źródła'],['湖','hú','jezioro'],['原住民','yuánzhùmín','rdzenni mieszkańcy'],['趟','tàng','raz podróży'],['遍','biàn','raz od początku do końca'],['後來','hòulái','później / potem nastąpiła zmiana'],['運氣','yùnqì','szczęście'],['摩托車','mótuōchē','skuter / motocykl'],['白天','báitiān','dzień / za dnia'],['黃昏','huánghūn','zmierzch'],['街','jiē','ulica'],['浪漫','làngmàn','romantyczny'],['家鄉','jiāxiāng','rodzinne strony'],['曬太陽','shài tàiyáng','opalać się'],['愛上','ài shàng','zakochać się w'],['植物','zhíwù','rośliny'],['所有','suǒyǒu','wszystko / wszyscy'],['墾丁','Kěndīng','Kenting'],['台中','Táizhōng','Taichung'],['日月潭','Rìyuètán','Jezioro Słońca i Księżyca'],['熱帶','rèdài','tropikalny'],['躺','tǎng','leżeć'],['條','tiáo','klasyfikator dla długich rzeczy'],['啤酒','píjiǔ','piwo'],['上','shàng','osiągnąć rezultat / na'],['又','yòu','znowu / także'],['水上摩托車','shuǐshàng mótuōchē','skuter wodny'],
+['森林','sēnlín','las'],['鄉下','xiāngxià','wieś / prowincja'],['少數民族','shǎoshù mínzú','mniejszość etniczna'],['觀光','guānguāng','turystyka / zwiedzać'],['觀光區','guānguāngqū','obszar turystyczny'],['肥皂','féizào','mydło'],['公共澡堂','gōnggòng zǎotáng','łaźnia publiczna'],['掉','diào','upaść / upuścić'],['建築物','jiànzhúwù','budynek'],['自然','zìrán','natura'],['環境','huánjìng','środowisko'],['在意','zàiyì','przejmować się / zależeć'],['放鬆','fàngsōng','relaksować się'],['生活','shēnghuó','życie / żyć'],['非洲','Fēizhōu','Afryka'],['亮','liàng','jasny'],['扒手','páshǒu','kieszonkowiec'],['監視器','jiānshìqì','kamera CCTV'],['撞','zhuàng','uderzyć / zderzyć się'],['駕照','jiàzhào','prawo jazdy'],['從來沒有','cónglái méiyǒu','nigdy nie'],['從來不','cónglái bù','nigdy nie'],['客滿','kèmǎn','brak miejsc / pełne'],['另外','lìngwài','dodatkowo / inny'],['查','chá','sprawdzać / szukać'],['更','gèng','bardziej / jeszcze'],['清楚','qīngchǔ','jasny / wyraźny'],['合適','héshì','odpowiedni'],['適合','shìhé','pasować / nadawać się'],['絲襪','sīwà','rajstopy / pończochy'],['試','shì','spróbować'],['方法','fāngfǎ','metoda'],['散步','sànbù','spacerować']
+];
+const sentences = [
+{pl:'Najpierw jem, potem idę na spacer.', ans:['我','先','吃飯','然後','去','散步']},
+{pl:'Najpierw robię pracę domową, potem oglądam telewizję.', ans:['我','先','做作業','然後','看電視']},
+{pl:'Wcześniej nie lubiłem sportu, później zacząłem codziennie biegać.', ans:['我','以前','不喜歡','運動','後來','開始','每天','跑步']},
+{pl:'Na początku nie chciałem iść, później uznałem, że to fajne, więc poszedłem.', ans:['我','本來','不想去','後來','覺得','很好玩','就','去了']},
+{pl:'Po powrocie do domu pamiętaj, żeby do mnie zadzwonić.', ans:['你','回家','以後','記得','打給我']},
+{pl:'Najpierw kup bilet, potem wejdź.', ans:['你','先','買票','然後','進去']},
+{pl:'Po skończeniu jedzenia weź lekarstwo.', ans:['你','吃完飯','以後','再','吃藥']},
+{pl:'Najpierw sprawdzę informacje, potem zdecyduję.', ans:['我','先','查','資料','然後','決定']},
+{pl:'Kiedyś nie lubiła kawy, później ją polubiła.', ans:['她','以前','不喜歡','咖啡','後來','喜歡了']},
+{pl:'Po lekcji pójdziemy coś zjeść.', ans:['我們','下課','以後','去','吃東西']},
+{pl:'Najpierw odpocznij, potem idź się bawić.', ans:['你','先','休息','然後','去','玩']},
+{pl:'Początkowo było drogo, później znaleźliśmy tańszy hotel.', ans:['本來','很貴','後來','我們','找到','便宜的','旅館']},
+{pl:'Po przyjeździe do Tajwanu chcę pojechać do Kenting.', ans:['我','到','台灣','以後','想去','墾丁']},
+{pl:'Najpierw pójdziemy na nocny targ, potem wrócimy do hotelu.', ans:['我們','先','去','夜市','然後','回','旅館']},
+{pl:'Wcześniej zgubiłem portfel, później znalazłem go w torbie.', ans:['我','以前','錢包','不見了','後來','在','包包裡','找到']},
+{pl:'Po spacerze chcę napić się piwa.', ans:['散步','以後','我','想','喝','啤酒']},
+{pl:'Najpierw pójdź na plażę, potem się opalaj.', ans:['你','先','去','沙灘','然後','曬太陽']},
+{pl:'Na początku padało, później pogoda się poprawiła.', ans:['本來','下雨','後來','天氣','變好了']},
+{pl:'Po sprawdzeniu mapy będzie jaśniej.', ans:['查','地圖','以後','會','更','清楚']},
+{pl:'Najpierw wybieramy miejsce, potem rezerwujemy pensjonat.', ans:['我們','先','選','地方','然後','訂','民宿']}
+];
+const distractors=['才','被','其他','別的','另外','趟','遍','次','一下','自然','安全','錢包','觀光客','水上活動','很浪漫','摩托車','注意','方法','公共澡堂','肥皂'];
+let wOrder=[],wIdx=0,sIdx=0,scoreWords=0,scoreSent=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){document.getElementById('start').classList.add('hidden');document.getElementById('stage1').classList.remove('hidden');wOrder=shuffle([...Array(vocab.length).keys()]);showWord()}
+function showWord(){answered=false;document.getElementById('next1').classList.add('hidden');document.getElementById('feedback1').textContent='';let item=vocab[wOrder[wIdx]];document.getElementById('wordHanzi').textContent=item[0];document.getElementById('wordPinyin').textContent=item[1];document.getElementById('s1count').textContent=`Pytanie ${wIdx+1}/${vocab.length}`;document.getElementById('score1').textContent=`Punkty: ${scoreWords}`;document.getElementById('bar1').style.width=(wIdx/vocab.length*100)+'%';let wrong=shuffle(vocab.filter(v=>v[2]!=item[2]).map(v=>v[2])).slice(0,3);let opts=shuffle([item[2],...wrong]);let box=document.getElementById('options');box.innerHTML='';opts.forEach(o=>{let d=document.createElement('div');d.className='opt';d.textContent=o;d.onclick=()=>pickOption(d,o,item[2]);box.appendChild(d)})}
+function pickOption(el,choice,right){if(answered)return;answered=true;document.querySelectorAll('.opt').forEach(o=>{if(o.textContent===right)o.classList.add('correct')});if(choice===right){scoreWords++;document.getElementById('feedback1').innerHTML='<span class="good">Dobrze!</span>'}else{el.classList.add('wrong');document.getElementById('feedback1').innerHTML='<span class="bad">Błąd — zielona ramka pokazuje dobrą odpowiedź.</span>'}document.getElementById('score1').textContent=`Punkty: ${scoreWords}`;document.getElementById('next1').classList.remove('hidden')}
+function nextWord(){wIdx++; if(wIdx>=vocab.length){document.getElementById('stage1').classList.add('hidden');document.getElementById('stage2').classList.remove('hidden');sIdx=0;showSentence()}else showWord()}
+function pyOf(t){let m={'我':'wǒ','先':'xiān','吃飯':'chīfàn','然後':'ránhòu','去':'qù','散步':'sànbù','做作業':'zuò zuòyè','看電視':'kàn diànshì','以前':'yǐqián','不喜歡':'bù xǐhuān','運動':'yùndòng','後來':'hòulái','開始':'kāishǐ','每天':'měitiān','跑步':'pǎobù','本來':'běnlái','不想去':'bù xiǎng qù','覺得':'juéde','很好玩':'hěn hǎowán','就':'jiù','去了':'qù le','你':'nǐ','回家':'huíjiā','以後':'yǐhòu','記得':'jìde','打給我':'dǎ gěi wǒ','買票':'mǎi piào','進去':'jìnqù','吃完飯':'chī wán fàn','再':'zài','吃藥':'chī yào','查':'chá','資料':'zīliào','決定':'juédìng','她':'tā','咖啡':'kāfēi','喜歡了':'xǐhuān le','我們':'wǒmen','下課':'xiàkè','吃東西':'chī dōngxi','休息':'xiūxí','玩':'wán','很貴':'hěn guì','找到':'zhǎodào','便宜的':'piányí de','旅館':'lǚguǎn','到':'dào','台灣':'Táiwān','想去':'xiǎng qù','墾丁':'Kěndīng','夜市':'yèshì','回':'huí','錢包':'qiánbāo','不見了':'bújiàn le','在':'zài','包包裡':'bāobāo lǐ','啤酒':'píjiǔ','沙灘':'shātān','曬太陽':'shài tàiyáng','下雨':'xiàyǔ','天氣':'tiānqì','變好了':'biàn hǎo le','地圖':'dìtú','會':'huì','更':'gèng','清楚':'qīngchǔ','選':'xuǎn','地方':'dìfāng','訂':'dìng','民宿':'mínsù','才':'cái','被':'bèi','其他':'qítā','別的':'biéde','另外':'lìngwài','趟':'tàng','遍':'biàn','次':'cì','一下':'yíxià','自然':'zìrán','安全':'ānquán','觀光客':'guānguāngkè','水上活動':'shuǐshàng huódòng','很浪漫':'hěn làngmàn','摩托車':'mótuōchē','注意':'zhùyì','方法':'fāngfǎ','公共澡堂':'gōnggòng zǎotáng','肥皂':'féizào'};return m[t]||''}
+function makeTile(txt){let d=document.createElement('div');d.className='tile';d.draggable=true;d.id='t'+Math.random().toString(36).slice(2);d.dataset.word=txt;d.innerHTML=`${txt}<span class="py">${pyOf(txt)}</span>`;d.ondragstart=e=>{e.dataTransfer.setData('text/plain',d.id);setTimeout(()=>d.classList.add('dragging'),0)};d.ondragend=()=>d.classList.remove('dragging');d.addEventListener('pointerdown',pointerStart);return d}
+function showSentence(){let q=sentences[sIdx];document.getElementById('prompt').textContent=q.pl;document.getElementById('s2count').textContent=`Zdanie ${sIdx+1}/${sentences.length}`;document.getElementById('score2').textContent=`Punkty: ${scoreSent}`;document.getElementById('bar2').style.width=(sIdx/sentences.length*100)+'%';document.getElementById('answer').innerHTML='';document.getElementById('answer').className='answer';document.getElementById('bank').innerHTML='';document.getElementById('feedback2').textContent='';document.getElementById('solution').textContent='';document.getElementById('check2').disabled=false;document.getElementById('next2').classList.add('hidden');let extras=shuffle(distractors.filter(x=>!q.ans.includes(x))).slice(0,6);shuffle([...q.ans,...extras]).forEach(t=>document.getElementById('bank').appendChild(makeTile(t)))}
+function allowDrop(e){e.preventDefault()}
+function drop(e){e.preventDefault();let id=e.dataTransfer.getData('text/plain');let tile=document.getElementById(id);let target=e.currentTarget;if(tile)target.appendChild(tile)}
+function pointerStart(e){let tile=e.currentTarget;if(e.pointerType==='mouse')return;tile.setPointerCapture(e.pointerId);let ghost=tile.cloneNode(true);ghost.style.position='fixed';ghost.style.zIndex=9999;ghost.style.pointerEvents='none';ghost.style.opacity=.85;ghost.style.width=tile.offsetWidth+'px';document.body.appendChild(ghost);tile.style.opacity=.35;function move(ev){ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+'px'}move(e);function up(ev){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);let el=document.elementFromPoint(ev.clientX,ev.clientY);let box=el && el.closest('.answer,.bank');if(box)box.appendChild(tile);tile.style.opacity=1;ghost.remove()}document.addEventListener('pointermove',move);document.addEventListener('pointerup',up)}
+function checkSentence(){let q=sentences[sIdx];let got=[...document.getElementById('answer').children].map(x=>x.dataset.word);let ok=got.length===q.ans.length && got.every((x,i)=>x===q.ans[i]);document.getElementById('answer').classList.add(ok?'correct':'wrong');if(ok){scoreSent++;document.getElementById('feedback2').innerHTML='<span class="good">Dobrze!</span>'}else{document.getElementById('feedback2').innerHTML='<span class="bad">Błąd — zobacz poprawną odpowiedź.</span>';document.getElementById('solution').textContent=q.ans.join(' ')}document.getElementById('score2').textContent=`Punkty: ${scoreSent}`;document.getElementById('check2').disabled=true;document.getElementById('next2').classList.remove('hidden')}
+function nextSentence(){sIdx++; if(sIdx>=sentences.length)finish(); else showSentence()}
+function finish(){document.getElementById('stage2').classList.add('hidden');document.getElementById('result').classList.remove('hidden');let totalQ=vocab.length+sentences.length;let total=scoreWords+scoreSent;let pct=Math.round(total/totalQ*100);document.getElementById('finalScore').textContent=pct+'/100';document.getElementById('finalMsg').innerHTML=pct>=90?'Jesteś niesamowity! 太棒了！🥟🔥':'Dobra robota, ale dalej ćwicz! 再加油！🥟';}
+</script>
+</body>
+</html>
